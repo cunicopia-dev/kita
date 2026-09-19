@@ -1,0 +1,3 @@
+# Local scaffold.sh test output (don't commit scratch apps built in this repo)
+test-app/
+*-test/
