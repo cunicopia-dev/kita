@@ -77,5 +77,5 @@ This clones the chosen modules at their manifest-pinned SHAs into `my-app/`
 and prints next steps. Your first command on a fresh build is:
 
 ```bash
-git clone git@github.com:cunicopia-dev/kita.git && cd kita && ./scaffold.sh --list
+gh repo clone cunicopia-dev/kita && cd kita && ./scaffold.sh --list
 ```
