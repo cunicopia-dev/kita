@@ -1,7 +1,7 @@
 # AGENTS.md — build-agent briefing for the kita fleet
 
 You are building a micro-SaaS product on **kita** (Keith's Information
-Technology Architecture): 18 small, composable modules.
+Technology Architecture): 19 small, composable modules.
 Each module does one job. Your product composes them; it does not reimplement
 them.
 
@@ -61,6 +61,7 @@ them.
 | Postgres schema | kita-db (core, plus only the packs you need) |
 | Take payments | kita-stripe (start with a Payment Link) |
 | Transactional email (receipts, magic links, alerts) | kita-email |
+| Search, dedupe, "find similar" | kita-search |
 | iOS/Android apps | kita-mobile (requires kita-web) |
 | Let AI agents use the product | kita-mcp-server, then kita-agentcore for hosted |
 | AWS hosting | kita-infra |
