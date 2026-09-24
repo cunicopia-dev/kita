@@ -19,10 +19,12 @@ compose them.
 
 | Module | What it is | Reach for it when… |
 |---|---|---|
-| [kita-web](https://github.com/cunicopia-dev/kita-web) | Nuxt 3 single-artifact web tier: one build produces the static marketing site and the authenticated SPA. | The product needs a website + logged-in app from one codebase. |
+| [kita-web](https://github.com/cunicopia-dev/kita-web) | Nuxt 4 + Nuxt UI single-artifact web tier: one build produces the prerendered marketing site and the authenticated SPA, with layouts, route gating and dry-runnable deploys. | The product needs a website + logged-in app from one codebase. |
 | [kita-api](https://github.com/cunicopia-dev/kita-api) | The shared API design contract: OpenAPI template plus conventions for routes, envelopes, errors, pagination, auth, versioning. | Before writing any backend endpoint — keeps every service speaking one dialect. |
 | [kita-auth](https://github.com/cunicopia-dev/kita-auth) | Auth building blocks: Firebase client auth, AWS Lambda API Gateway authorizer, Postgres user store. Guest-by-default, three credential types. | The product needs login, API keys, or tiered access. |
-| [kita-db](https://github.com/cunicopia-dev/kita-db) | Production-lifted Postgres data layer: 13 idempotent migrations, 46 tables — users, billing, API platform, alerts, affiliates, chat metering, data quality, SEO registry. | You need a system of record. Start here before inventing tables. |
+| [kita-db](https://github.com/cunicopia-dev/kita-db) | Postgres data layer: a 3-table core (users, API keys, app settings) plus 12 opt-in packs, all idempotent and proven by `scripts/verify.sh`. | You need a system of record. Apply core, add packs only as needed. |
+| [kita-stripe](https://github.com/cunicopia-dev/kita-stripe) | Stripe payments: Payment Links first, an idempotent signature-verified webhook, subscription state in Postgres, then Checkout and Customer Portal. | The product takes money. |
+| [kita-email](https://github.com/cunicopia-dev/kita-email) | Transactional email: idempotent send with a sent-log, SES by default, bounce/complaint suppression, dev never sends. | The product sends receipts, magic links or alerts. |
 | [kita-mobile](https://github.com/cunicopia-dev/kita-mobile) | Capacitor iOS/Android wrapper turning a kita-web Nuxt app into native App Store and Play Store binaries. | The product needs native mobile presence. Requires kita-web beside it. |
 | [kita-mcp-server](https://github.com/cunicopia-dev/kita-mcp-server) | Generic FastMCP resource server over any REST backend on streamable HTTP: give it a base URL, agents get tools. | The product should be usable by AI agents — the agent economy is a buyer too. |
 | [kita-agentcore](https://github.com/cunicopia-dev/kita-agentcore) | Hosted multi-server agent layer: parameterized CloudFormation stacks deploying FastMCP servers on Bedrock AgentCore, plus a Firebase-backed OAuth server. | The product's MCP surface needs public hosting with real OAuth. |
@@ -47,12 +49,12 @@ Hard dependencies are rare by design. The ones that matter:
 - **kita-auth implements kita-api's auth contract.** The OpenAPI template
   names the shapes; the Lambda authorizer enforces them.
 
-Schema overlaps to reconcile when composing (pick one source of truth —
-prefer **kita-db**):
+Schema overlaps to reconcile when composing:
 
-- kita-auth's `sql/user-schema.sql` vs kita-db `migrations/03_users.sql`
-  (users, api keys)
-- kita-affiliate's `schema.sql` vs kita-db `migrations/09_affiliates.sql`
+- Users and API keys: **kita-db core** wins; skip kita-auth's `sql/user-schema.sql`.
+- Affiliates: if you run kita-affiliate's service, its `schema.sql` wins; skip
+  kita-db's affiliates pack.
+- Billing lives in kita-stripe, email send/suppression in kita-email.
 
 ## For humans: adopting modules
 

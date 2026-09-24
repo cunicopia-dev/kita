@@ -1,7 +1,7 @@
 # AGENTS.md — build-agent briefing for the kita fleet
 
 You are building a micro-SaaS product on **kita** (Keith's Information
-Technology Architecture): 16 small, composable, production-proven modules.
+Technology Architecture): 18 small, composable modules.
 Each module does one job. Your product composes them; it does not reimplement
 them.
 
@@ -32,19 +32,21 @@ them.
 - **Never edit a module in place** to fit your product. If the template can't
   express what you need, that's a gap to report upstream, not a reason to
   diverge.
-- **Reconcile overlapping schemas.** kita-db is the schema source of truth:
-  it already contains users/API keys (`migrations/03_users.sql`) and
-  affiliates (`migrations/09_affiliates.sql`). Do not also apply
-  kita-auth's `sql/user-schema.sql` or kita-affiliate's `schema.sql` on top
-  of it — pick one.
+- **Reconcile overlapping schemas.** kita-db core is the source of truth for
+  users and API keys: do not also apply kita-auth's `sql/user-schema.sql`.
+  kita-db is a 3-table core plus opt-in packs; apply only the packs the
+  product needs. Billing tables belong to kita-stripe and email send/suppression
+  tables to kita-email, not kita-db. Affiliates are the exception: if you run
+  kita-affiliate's service, apply its `schema.sql` and skip kita-db's
+  affiliates pack.
 - **`.env.example` is shapes, never secrets.** Every module documents its env
   vars this way. Keep it that way in your product.
 - **Respect the human gates.** Store uploads (kita-mobile release scripts),
   production deploys, and billing-adjacent actions stop for human approval by
   design. Do not automate around them.
-- **Validate infra on first deploy.** kita-infra's CloudFormation templates
-  were never `validate-template`d — run
-  `aws cloudformation validate-template` before deploying any of them.
+- **Validate infra before deploying.** Run kita-infra's `scripts/validate.sh`
+  (cfn-lint, and `--aws` for `validate-template`) before any stack deploy.
+  kita-email's CloudFormation template has not been validated against AWS yet.
 - **Report gaps, don't paper over them.** If a module's README is thin, a
   template doesn't cover your case, or two modules conflict, say so in your
   report. The fleet improves on incident reports.
@@ -56,7 +58,9 @@ them.
 | Marketing site + logged-in app | kita-web |
 | Backend endpoints | kita-api (contract) + your runtime of choice |
 | Login, API keys, tiers | kita-auth (+ kita-db for the user tables) |
-| Postgres schema | kita-db |
+| Postgres schema | kita-db (core, plus only the packs you need) |
+| Take payments | kita-stripe (start with a Payment Link) |
+| Transactional email (receipts, magic links, alerts) | kita-email |
 | iOS/Android apps | kita-mobile (requires kita-web) |
 | Let AI agents use the product | kita-mcp-server, then kita-agentcore for hosted |
 | AWS hosting | kita-infra |
