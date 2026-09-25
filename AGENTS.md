@@ -68,6 +68,7 @@ them.
 | Python access to the API | kita-py-client |
 | Search-driven growth | kita-seo-engine |
 | Brand assets / social images | kita-brand |
+| PDFs and documents (reports, rosters, invoices) | kita-brand |
 | Automated social posting | kita-twitter-bot |
 | Partner/referral program | kita-affiliate |
 | Cron jobs / ETL / pollers | kita-batch |
