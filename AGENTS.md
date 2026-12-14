@@ -77,8 +77,8 @@ them.
 
 ## Conventions you'll see in every module
 
-- `private: true`, `UNLICENSED`, no CI workflows — these are adopted, not
-  published.
+- Apache-2.0 with a NOTICE file. Modules are adopted into your repo, not
+  installed as packages, so keep each module's NOTICE with the copy.
 - `{{PLACEHOLDER}}` tokens in template files — rename on adoption.
 - `docs/` holds incident-driven knowledge: gotchas, checklists, pattern
   catalogs. Read them before improvising; every rule was paid for.

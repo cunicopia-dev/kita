@@ -2,13 +2,13 @@
 # scaffold.sh — clone kita modules at their manifest-pinned SHAs into a new app dir.
 #
 # Usage:
-#   ./scaffold.sh --list                              # show all 16 modules
+#   ./scaffold.sh --list                              # show all 19 modules
 #   ./scaffold.sh <app-name> <module...>              # scaffold an app
 #
 # Example:
 #   ./scaffold.sh my-app kita-web kita-db kita-auth
 #
-# Requires: bash, git, gh (authenticated), python3.
+# Requires: bash, git, python3.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -16,7 +16,6 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 die() { echo "error: $*" >&2; exit 1; }
 
 command -v git >/dev/null || die "git not found"
-command -v gh >/dev/null || die "gh not found (needed for private repo clone auth)"
 command -v python3 >/dev/null || die "python3 not found"
 [ -f "$HERE/kita.json" ] || die "manifest not found: $HERE/kita.json"
 [ -f "$HERE/manifest.py" ] || die "manifest.py not found next to scaffold.sh"

@@ -1,6 +1,6 @@
 # kita — Keith's Information Technology Architecture
 
-The distribution unit for the kita fleet: **16 small, composable,
+The distribution unit for the kita fleet: **19 small, composable,
 production-proven modules** for building micro-SaaS products. Each module does
 one job. This repo contains no product code and duplicates none — it catalogs
 the modules, pins their versions, and gives build agents everything needed to
@@ -15,7 +15,7 @@ compose them.
 - **One buyer, one channel.** The product thesis these modules serve: find one
   buyer, one acquisition channel, and a verdict — not vibes.
 
-## The 16 modules
+## The 19 modules
 
 | Module | What it is | Reach for it when… |
 |---|---|---|
@@ -72,7 +72,7 @@ that generalize go back upstream to the module repo.
 3. Run the scaffolder:
 
 ```bash
-./scaffold.sh --list                       # show all 16 modules
+./scaffold.sh --list                       # show all 19 modules
 ./scaffold.sh my-app kita-web kita-db kita-auth
 ```
 
@@ -80,5 +80,10 @@ This clones the chosen modules at their manifest-pinned SHAs into `my-app/`
 and prints next steps. Your first command on a fresh build is:
 
 ```bash
-gh repo clone cunicopia-dev/kita && cd kita && ./scaffold.sh --list
+git clone https://github.com/cunicopia-dev/kita && cd kita && ./scaffold.sh --list
 ```
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+If you build on kita, keep the NOTICE with your copy.
