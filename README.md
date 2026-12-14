@@ -39,6 +39,18 @@ compose them.
 | [kita-lakehouse](https://github.com/cunicopia-dev/kita-lakehouse) | Small-scale data-warehouse pattern library: raw → model → serve, stage-then-merge loads, entity universes, refresh cadences. | The product outgrows "just Postgres tables" and needs an analytics layer. |
 | [kita-digest](https://github.com/cunicopia-dev/kita-digest) | Scheduled email digest pipeline: collect → generate → render once → batched SES fan-out, per-recipient personalization. | The product needs recurring user emails (daily ledgers, alert digests). |
 
+## What runs, and what you copy
+
+Two kinds of module live here.
+
+- **Tested code**, with tests that run in CI on every push: kita-email,
+  kita-search, kita-stripe, kita-digest, kita-affiliate, kita-auth and
+  kita-brand. Tests that need Postgres or Ollama skip without them.
+- **Patterns and templates** you copy and adapt: kita-api, kita-lakehouse,
+  kita-infra, kita-mobile, kita-seo-engine, kita-web, kita-db and
+  kita-agentcore. kita-batch, kita-twitter-bot, kita-mcp-server and
+  kita-py-client ship a runnable example instead of a test suite.
+
 ## How the modules relate
 
 Hard dependencies are rare by design. The ones that matter:
